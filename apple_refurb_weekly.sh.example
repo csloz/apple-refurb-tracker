@@ -1,0 +1,10 @@
+#!/bin/bash
+# Weekly Apple refurb price check — example wrapper.
+# Copy to your own scripts dir, set REPO_DIR and EMAIL_TO, then chmod +x.
+# Sends the HTML table report by email (himalaya) and prints a digest
+# (e.g. for cron delivery to a chat channel).
+REPO_DIR="$HOME/apple-refurb"
+EMAIL_TO="you@example.com"
+# himalaya needs an explicit sender; set it here (or in your himalaya env)
+export REFURB_MAIL_FROM="your-sender@example.com"
+exec python3 "$REPO_DIR/apple_refurb_check.py" --email-to "$EMAIL_TO" "$@"
